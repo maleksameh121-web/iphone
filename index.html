@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Phone - متجر الهواتف</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" integrity="sha384-AYmEC3Yw5cVb3ZcuHtOA93w35dYTsvhLPVnYs9eStHfGJvOvKxVfELGroGkvsg+p" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+    }
+
+    body {
+      font-family: "Tajawal", sans-serif;
+    }
+
+    .app-wrapper {
+      width: 100%;
+      min-height: 100%;
+      overflow-y: auto;
+    }
+
+    /* Navbar styling */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 10vh;
+      max-width: 1366px;
+      margin: 0 auto;
+      padding: 0 5rem;
+    }
+
+    nav .logo {
+      display: flex;
+      font-size: 2rem;
+      align-items: center;
+    }
+
+    nav .logo i {
+      color: #6e0aef;
+      padding-left: 0.75rem;
+    }
+
+    nav .bars-menu {
+      display: none;
+    }
+
+    nav .logo h4 {
+      font-family: "Lalezar", cursive;
+    }
+
+    nav .nav-items {
+      display: flex;
+      list-style-type: none;
+    }
+
+    nav .nav-items .nav-item {
+      padding: 0 1rem;
+    }
+
+    nav .nav-link {
+      text-decoration: none;
+      color: #4e547e;
+      font-size: 1.4rem;
+    }
+
+    nav .nav-link:hover {
+      color: #6e0aef;
+    }
+
+    /* Hero styling */
+    .hero {
+      background-color: #f8f7fc;
+    }
+
+    .hero-section {
+      max-width: 1366px;
+      height: 90vh;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0 auto;
+      padding: 0 5rem;
+    }
+
+    .hero-section .content {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-section .content h4 {
+      color: #6e0aef;
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-section .content h1 {
+      font-size: 2.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-section .content p {
+      color: rgb(29, 29, 29);
+      font-size: 1.4rem;
+    }
+
+    .hero-section .content p span.purple {
+      color: #6e0aef;
+    }
+
+    .hero-section form {
+      display: flex;
+    }
+
+    .btn {
+      width: 10rem;
+      margin-top: 3rem;
+      border-radius: 0.5rem;
+      outline: none;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      background-color: #6e0aef;
+    }
+
+    .btn:hover {
+      background-color: #7d22f3;
+      cursor: pointer;
+    }
+
+    .btn a {
+      text-decoration: none;
+      color: #ffffff;
+      font-size: 1.4rem;
+    }
+
+    .hero-image img {
+      max-width: 400px;
+      height: auto;
+    }
+
+    /* Features section */
+    section.features {
+      padding: 2rem 0;
+      background-color: #f8f7fc;
+    }
+
+    section.features .features-section {
+      max-width: 1366px;
+      margin: 0 auto;
+      padding: 0 5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .features-section h4 {
+      color: #6e0aef;
+      font-size: 1.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .features-section .qualities {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .features-section .qualities .quality {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: #ffffff;
+      padding: 2rem;
+      max-width: 17rem;
+      border-radius: 1rem;
+      margin: 1rem 1rem;
+    }
+
+    .features-section .qualities .quality:hover {
+      border: 2px solid #6e0aef;
+    }
+
+    .qualities .quality i {
+      font-size: 2rem;
+      color: #6e0aef;
+      margin-bottom: 1rem;
+    }
+
+    .qualities .quality h3 {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .qualities .quality p {
+      font-size: 1.2rem;
+      text-align: center;
+      color: #4e547e;
+    }
+
+    /* Phones section */
+    .newest-phones {
+      padding-top: 5rem;
+    }
+
+    .newest-phones .phones-section {
+      max-width: 1366px;
+      margin: 0 auto;
+      padding: 0 5rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phones-section h4 {
+      color: #6e0aef;
+      font-size: 1.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .phones-section .phones {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      justify-content: flex-start;
+    }
+
+    .phones .phone {
+      margin: 2rem 0;
+      max-width: 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .phone img {
+      margin-bottom: 1rem;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .phone img:hover {
+      scale: 1.1;
+      cursor: pointer;
+    }
+
+    .phone h3 {
+      font-size: 1.6rem;
+    }
+
+    .phones-section button {
+      width: 15rem;
+      margin-bottom: 1rem;
+      align-self: center;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #f8f7fc;
+      height: 15vh;
+      margin-top: 5rem;
+      padding: 2rem 0;
+    }
+
+    .footer-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 1366px;
+      margin: 0 auto;
+      padding: 0 5rem;
+    }
+
+    .footer-section p {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-section .socials {
+      margin-bottom: 1rem;
+    }
+
+    .footer-section .socials i {
+      padding: 0 0.5rem;
+      font-size: 1.6rem;
+    }
+
+    .footer-section .socials i:hover {
+      color: #6e0aef;
+      cursor: pointer;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1300px) {
+      * {
+        font-size: 85%;
+      }
+    }
+
+    @media (max-width: 1175px) {
+      * {
+        font-size: 80%;
+      }
+    }
+
+    @media (max-width: 1000px) {
+      * {
+        text-align: center;
+      }
+      .hero img {
+        display: none;
+      }
+      .hero-section {
+        align-items: center;
+        padding: 2rem 0rem;
+        width: 50%;
+      }
+      .hero .btn {
+        align-self: center;
+      }
+      .hero .content {
+        margin-top: 2rem;
+      }
+      .features-section .qualities {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      section.features .features-section {
+        align-items: center;
+      }
+      .phones-section h4 {
+        align-self: center;
+      }
+    }
+
+    @media (max-width: 660px) {
+      .hero-section .content h1 {
+        font-size: 2rem;
+      }
+      .phones-section {
+        align-items: center;
+      }
+      .phones-section .phones {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 504px) {
+      .phones-section .phones {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        position: sticky;
+        top: 0;
+        width: 100%;
+      }
+      nav .bars-menu {
+        display: block;
+        font-size: 3rem;
+      }
+      nav .nav-items {
+        position: absolute;
+        left: 0;
+        top: 10vh;
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background-color: #7d22f3;
+        padding: 2rem 0;
+      }
+      nav .nav-items .nav-item {
+        margin: 1rem 0;
+      }
+      nav .nav-items .nav-item a {
+        color: white;
+      }
+      nav .nav-items.active {
+        display: flex;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="app-wrapper"><!-- NAVBAR -->
+   <nav>
+    <div class="logo"><i class="fas fa-mobile"></i>
+     <h4 id="siteName">My phone</h4>
+    </div>
+    <div class="bars-menu" onclick="toggleMenu()"><i class="fas fa-bars"></i>
+    </div>
+    <ul class="nav-items" id="navItems">
+     <li class="nav-item"><a href="#" class="nav-link">الصفحة الرئيسية</a></li>
+     <li class="nav-item"><a href="#features" class="nav-link">ميزاتنا</a></li>
+     <li class="nav-item"><a href="#newest" class="nav-link">أحدث الهواتف</a></li>
+    </ul>
+   </nav><!-- HERO SECTION -->
+   <section class="hero">
+    <div class="hero-section">
+     <div class="content">
+      <h4 id="heroSubtitle">تسوق بأمان. تسوق بسرعة</h4>
+      <h1 id="heroTitle">اكتشف أحدث ا����واتف بأفضل الأسعار لتقدر توفّر على حالك وتكسب راحة بالك</h1>
+      <p id="heroDesc">هاتفك هو أكبر متجر لشراء كل ما هو متعلق بالهواتف. <span class="purple">جودة وسرعة وأمان</span> أثناء تسوقك</p><button class="btn"><a href="#features">إعرف أكثر</a></button>
+     </div>
+     <div class="hero-image"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400" alt="هاتف ذكي" onerror="this.src=''; this.alt='تعذر تحميل الصورة'; this.style.display='none';">
+     </div>
+    </div>
+   </section><!-- Features Section -->
+   <section class="features" id="features">
+    <div class="features-section">
+     <h4 id="featuresTitle">لماذا نحن أفضل خيار؟</h4>
+     <div class="qualities">
+      <div class="quality"><i class="fas fa-shipping-fast"></i>
+       <h3>سرعة بالتوصيل</h3>
+       <p>طلبك رح يوصل خلال 2-5 أيام</p>
+      </div>
+      <div class="quality"><i class="fas fa-user-shield"></i>
+       <h3>حماية وأمان</h3>
+       <p>حماية أثناء الدفع الالكتروني</p>
+      </div>
+      <div class="quality"><i class="fas fa-sort-amount-up-alt"></i>
+       <h3>تشكيلة واسعة</h3>
+       <p>أ��دث الهو��تف متوفرة لدينا</p>
+      </div>
+      <div class="quality"><i class="fas fa-phone-square"></i>
+       <h3>دعم فني</h3>
+       <p>دعم فني على مدار الساعة لحل مشاكلك</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- What's New Section -->
+   <section class="newest-phones" id="newest">
+    <div class="phones-section">
+     <h4 id="phonesTitle">الهواتف المضافة حديثًا</h4>
+     <div class="phones">
+      <div class="phone"><img src="https://images.unsplash.com/photo-1592286927505-2fd0cfec1e48?w=300" alt="iPhone 13 Pro Max" onerror="this.src=''; this.alt='تعذر تحميل الصورة'; this.style.display='none';">
+       <h3>iPhone 13 Pro Max</h3>
+      </div>
+      <div class="phone"><img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=300" alt="BLU R1 HD" onerror="this.src=''; this.alt='تعذر تحميل الصورة'; this.style.display='none';">
+       <h3>BLU R1 HD</h3>
+      </div>
+      <div class="phone"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300" alt="One Plus 10" onerror="this.src=''; this.alt='تعذر تحميل الصورة'; this.style.display='none';">
+       <h3>One Plus 10</h3>
+      </div>
+      <div class="phone"><img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=300" alt="Samsung Galaxy A12" onerror="this.src=''; this.alt='تعذر تحميل الصورة'; this.style.display='none';">
+       <h3>Samsung Galaxy A12</h3>
+      </div>
+      <div class="phone"><img src="https://images.unsplash.com/photo-1567581935884-3349723552ca?w=300" alt="Xiaomi Poco X3" onerror="this.src=''; this.alt='تعذر تحميل الصورة'; this.style.display='none';">
+       <h3>Xiaomi Poco X3</h3>
+      </div>
+      <div class="phone"><img src="https://images.unsplash.com/photo-1585060544812-6b45742d762f?w=300" alt="Xiaomi Redmi Note 9S" onerror="this.src=''; this.alt='تعذر تحميل الصورة'; this.style.display='none';">
+       <h3>Xiaomi Redmi Note 9S</h3>
+      </div>
+     </div><button class="btn"> <a href="#">تصفّح جميع الهواتف</a> </button>
+    </div>
+   </section><!-- Footer -->
+   <footer>
+    <div class="footer-section">
+     <p id="footerText">جميع الحقوق محفوظة لشركة تلفونك © 2025</p>
+     <div class="socials"><i class="fab fa-facebook"></i> <i class="fab fa-twitter"></i> <i class="fab fa-instagram"></i> <i class="fab fa-youtube"></i>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      site_name: 'My phone',
+      hero_subtitle: 'تسوق بأمان. تسوق بسرعة',
+      hero_title: 'اكتشف أحدث الهواتف بأفضل الأسعار لتقدر توفّر على حالك وتكسب راحة بالك',
+      hero_desc: 'هاتفك هو أكبر متجر لشراء كل ما هو متعلق بالهواتف.',
+      features_title: 'لماذا نحن أفضل خيار؟',
+      phones_title: 'الهواتف المضافة حديثًا',
+      footer_text: 'جميع الحقوق محفوظة لشركة تلفونك © 2025',
+      primary_color: '#6e0aef',
+      secondary_color: '#7d22f3',
+      background_color: '#f8f7fc',
+      text_color: '#1d1d1d',
+      secondary_text_color: '#4e547e',
+      font_family: 'Tajawal',
+      font_size: 16
+    };
+
+    function toggleMenu() {
+      const navItems = document.getElementById('navItems');
+      navItems.classList.toggle('active');
+    }
+
+    // Menu functionality for mobile
+    document.querySelector(".bars-menu").addEventListener("click", () => {
+      document.querySelector(".nav-items").classList.toggle("active");
+    });
+
+    document.querySelectorAll(".nav-link").forEach((item) => {
+      item.addEventListener("click", () => {
+        document.querySelector(".nav-items").classList.toggle("active");
+      });
+    });
+
+    async function onConfigChange(config) {
+      const siteName = document.getElementById('siteName');
+      const heroSubtitle = document.getElementById('heroSubtitle');
+      const heroTitle = document.getElementById('heroTitle');
+      const heroDesc = document.getElementById('heroDesc');
+      const featuresTitle = document.getElementById('featuresTitle');
+      const phonesTitle = document.getElementById('phonesTitle');
+      const footerText = document.getElementById('footerText');
+
+      if (siteName) siteName.textContent = config.site_name || defaultConfig.site_name;
+      if (heroSubtitle) heroSubtitle.textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      if (heroTitle) heroTitle.textContent = config.hero_title || defaultConfig.hero_title;
+      if (heroDesc) {
+        const descText = config.hero_desc || defaultConfig.hero_desc;
+        heroDesc.innerHTML = `${descText} <span class="purple">جودة وسرعة وأمان</span> أثناء تسوقك`;
+      }
+      if (featuresTitle) featuresTitle.textContent = config.features_title || defaultConfig.features_title;
+      if (phonesTitle) phonesTitle.textContent = config.phones_title || defaultConfig.phones_title;
+      if (footerText) footerText.textContent = config.footer_text || defaultConfig.footer_text;
+
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      const baseSize = config.font_size || defaultConfig.font_size;
+      
+      document.body.style.fontFamily = `${fontFamily}, sans-serif`;
+
+      const primaryColor = config.primary_color || defaultConfig.primary_color;
+      const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+      const backgroundColor = config.background_color || defaultConfig.background_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const secondaryTextColor = config.secondary_text_color || defaultConfig.secondary_text_color;
+
+      document.querySelectorAll('.logo i, .features-section h4, .phones-section h4, .content h4, .purple, .qualities .quality i').forEach(el => {
+        el.style.color = primaryColor;
+      });
+
+      document.querySelectorAll('.btn').forEach(btn => {
+        btn.style.backgroundColor = primaryColor;
+      });
+
+      document.querySelectorAll('.btn:hover').forEach(btn => {
+        btn.style.backgroundColor = secondaryColor;
+      });
+
+      document.querySelectorAll('.hero, section.features, footer').forEach(section => {
+        section.style.backgroundColor = backgroundColor;
+      });
+
+      document.querySelectorAll('.content p, .quality p').forEach(p => {
+        p.style.color = textColor;
+      });
+
+      document.querySelectorAll('.nav-link, .quality p').forEach(el => {
+        el.style.color = secondaryTextColor;
+      });
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.secondary_text_color || defaultConfig.secondary_text_color,
+            set: (value) => {
+              config.secondary_text_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ secondary_text_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              config.primary_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ primary_color: value });
+            }
+          },
+          {
+            get: () => config.secondary_color || defaultConfig.secondary_color,
+            set: (value) => {
+              config.secondary_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ secondary_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            if (window.elementSdk) window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            config.font_size = value;
+            if (window.elementSdk) window.elementSdk.setConfig({ font_size: value });
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['site_name', config.site_name || defaultConfig.site_name],
+        ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+        ['hero_title', config.hero_title || defaultConfig.hero_title],
+        ['hero_desc', config.hero_desc || defaultConfig.hero_desc],
+        ['features_title', config.features_title || defaultConfig.features_title],
+        ['phones_title', config.phones_title || defaultConfig.phones_title],
+        ['footer_text', config.footer_text || defaultConfig.footer_text]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    } else {
+      onConfigChange(defaultConfig);
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9bd760a9e09411a0',t:'MTc2ODMzMzM1NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
